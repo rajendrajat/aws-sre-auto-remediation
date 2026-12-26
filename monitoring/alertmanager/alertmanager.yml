@@ -1,0 +1,11 @@
+route:
+  receiver: "auto-rca-webhook"
+  group_wait: 5s
+  group_interval: 10s
+  repeat_interval: 1m
+
+receivers:
+  - name: "auto-rca-webhook"
+    webhook_configs:
+      - url: "http://auto-rca:8080/alert"
+        send_resolved: true

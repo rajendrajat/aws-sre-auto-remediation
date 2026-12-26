@@ -1,0 +1,10 @@
+groups:
+  - name: sre_service_alerts
+    rules:
+      - alert: OrderApiUnhealthy
+        expr: app_up == 0 or up{job="order-api"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "order-api is unhealthy or unreachable (triggering auto-RCA and restart)"
