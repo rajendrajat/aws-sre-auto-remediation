@@ -1,0 +1,19 @@
+$ docker ps --format 'table {{.Names}}\t{{.Status}}'
+NAMES              STATUS
+sre-grafana        Up 36 minutes
+sre-prometheus     Up 36 minutes
+sre-alertmanager   Up 36 minutes
+auto-rca           Up 36 minutes
+order-api          Up 13 minutes
+
+$ docker logs auto-rca 2>&1 | grep -E 'Auto-RCA|auto-rca|resolved'
+Auto-RCA webhook listening on port 8080 (target=order-api, cooldown=60s)
+[auto-rca] [SUCCESS] OrderApiUnhealthy: Restarted order-api; /health recovered (HTTP 200). (RCA: incident_20261226_175858_605334.txt)
+[auto-rca] [SUCCESS] OrderApiUnhealthy: Restarted order-api; /health recovered (HTTP 200). (RCA: incident_20261226_175848_578791.txt)
+[resolved] OrderApiUnhealthy: order-api is unhealthy or unreachable (triggering auto-RCA and restart)
+[auto-rca] [SUCCESS] OrderApiUnhealthy: Restarted order-api; /health recovered (HTTP 200). (RCA: incident_20261226_180928_383179.txt)
+[auto-rca] [SUCCESS] OrderApiUnhealthy: Restarted order-api; /health recovered (HTTP 200). (RCA: incident_20261226_180918_445439.txt)
+[resolved] OrderApiUnhealthy: order-api is unhealthy or unreachable (triggering auto-RCA and restart)
+[auto-rca] [SUCCESS] OrderApiUnhealthy: Restarted order-api; /health recovered (HTTP 200). (RCA: incident_20261226_181618_468860.txt)
+[auto-rca] [SUCCESS] OrderApiUnhealthy: Restarted order-api; /health recovered (HTTP 200). (RCA: incident_20261226_181608_494334.txt)
+[resolved] OrderApiUnhealthy: order-api is unhealthy or unreachable (triggering auto-RCA and restart)
